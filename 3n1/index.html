@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3n + 1: Herkes Anlıyor, Çözen Yok | Matematik Hikayeleri</title>
+<meta name="description" content="Bir sayı yaz, 1'e düşüşünü canlı izle. Kimse her sayının düşeceğini ispatlayamadı.">
+<meta name="theme-color" content="#070A0F"><meta property="og:title" content="3n + 1: Herkes anlıyor, çözen yok"><meta property="og:description" content="Sayını yaz, 1'e düşüşünü canlı izle.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23070A0F'/%3E%3Cpath d='M15 47C19 38 20 26 21 17C24 27 28 35 32 35S40 27 43 17C44 26 45 38 49 47' fill='none' stroke='%239FDCFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet">
+<style>
+:root{--ice:#9FDCFF;--gold:#FFB84A;--hot:#FF6A4C;--w:#F2F7FC;--st:#A9B7C6;--dim:#7487A0;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#070A0F;color:var(--w);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.m{font-family:var(--mono);letter-spacing:.12em;font-size:12px;color:var(--st)}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom))}
+#ui>*{pointer-events:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}header a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+header svg{width:30px;height:30px}#snd{background:none;border:0;min-height:44px;padding:0 4px}
+#top{text-align:center;margin-top:1vh;pointer-events:none!important}
+#k{color:var(--gold)}h1{font-weight:300;font-size:clamp(34px,10vw,64px);line-height:1.08;letter-spacing:-.02em;margin-top:8px;text-wrap:balance;text-shadow:0 0 30px #070A0F,0 0 60px #070A0F}
+h1.gold{color:var(--gold)}#sp{flex:1;pointer-events:none!important}
+#panel{width:100%;max-width:460px;margin:0 auto;padding:18px;max-height:calc(100dvh - 172px);overflow:auto;background:rgba(7,11,17,.80);border:1px solid rgba(159,220,255,.28);border-radius:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.box{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.box span{height:68px;border:1.5px solid rgba(159,220,255,.4);border-radius:12px;display:grid;place-items:center;font-size:40px;font-weight:300}
+.box span.on{border-color:var(--gold);color:var(--gold)}.box span.e{color:var(--dim)}
+.box input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:20px;cursor:text}
+.box:focus-within span.on{box-shadow:0 0 0 3px rgba(255,184,74,.22)}
+.row{display:flex;gap:10px}.b{flex:1;min-height:50px;border-radius:12px;border:1.5px solid rgba(159,220,255,.4);background:none;font-weight:500;font-size:16px;padding:0 10px}
+.b.p{background:var(--gold);border-color:var(--gold);color:#120C02;flex:1.6}.b:active{transform:scale(.98)}
+#msg{min-height:20px;font-size:14px;line-height:1.4;color:var(--st);margin-bottom:10px}#msg.err{color:var(--hot)}
+#all{display:block;width:100%;background:none;border:0;color:var(--ice);font-size:14px;min-height:44px;margin-top:4px}
+ol{list-style:none;padding:0;font-family:var(--mono);font-size:clamp(14px,4.1vw,17px)}
+li{display:grid;grid-template-columns:2em 1fr auto;padding:5px 0;border-bottom:1px solid rgba(159,220,255,.10);animation:i .35s both}
+li i{font-style:normal;color:var(--dim)}li b{font-weight:500;color:var(--w)}li.f b{color:var(--gold)}li span{color:var(--st)}
+@keyframes i{from{opacity:0;transform:translateY(6px)}}
+.h{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;align-items:end;height:74px;margin:14px 0 4px}
+.h div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font:11px var(--mono);color:var(--st);gap:4px}
+.h u{display:block;width:100%;background:#2A5E94;border-radius:3px 3px 0 0;min-height:2px}.h .me{color:var(--gold)}.h .me u{background:var(--gold)}
+#pct{font-size:14px;color:var(--st);margin:8px 0 14px;line-height:1.45}[hidden]{display:none!important}
+@media(min-width:900px){#ui{padding:26px 40px}#top{text-align:left;margin-top:5vh;max-width:480px}#panel{margin:26px 0 0}}
+@media(max-height:640px) and (max-width:899px){h1{font-size:28px}.box span{height:54px;font-size:32px}}
+@media(prefers-reduced-motion:reduce){li{animation:none}}
+
+.big{position:relative;margin:12px 0}.big input{width:100%;height:68px;border:1.5px solid var(--gold);border-radius:12px;background:rgba(4,7,11,.5);color:var(--w);font:300 36px Inter,sans-serif;text-align:center;letter-spacing:.02em;outline-offset:3px}.big input::placeholder{color:var(--dim)}
+.chips{display:flex;gap:8px;margin-top:12px}.chips button{flex:1;min-height:44px;border:1px solid rgba(159,220,255,.28);border-radius:10px;background:none;font:15px var(--mono);color:var(--ice)}
+#g{position:static;display:block;width:100%;height:130px;touch-action:auto;cursor:default}
+.s{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin:12px 0 4px}.s div{font-size:26px;font-weight:300}.s b{display:block;font:12px var(--mono);letter-spacing:.1em;color:var(--st);margin-bottom:2px}
+.nx{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:var(--ice);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(159,220,255,.35)}
+</style></head><body>
+<canvas id="c" aria-label="Sayıların 1'e giden yollarından oluşan 3B ağaç"></canvas>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50C18 40 20 24 21 13C24 26 28 35 32 35S40 26 43 13C44 24 46 40 51 50" fill="none" stroke="#9FDCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="13" r="4.5" fill="#FFB84A"/><circle cx="43" cy="13" r="4.5" fill="#FFB84A"/></svg><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="top"><div class="m" id="k">DENEY 02 · 3N + 1</div><h1 id="t">Herkes anlıyor, çözen yok</h1></div><div id="sp"></div>
+<section id="panel"><form id="f"><label class="m" for="n">BİR SAYI YAZ</label><div class="big"><input id="n" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="?"></div>
+<p id="msg">Çiftse 2’ye böl. Tekse 3’le çarp, 1 ekle. Tekrarla.</p><div class="row"><button class="b p">Bırak</button></div>
+<div class="chips"><button type="button">27</button><button type="button">97</button><button type="button">871</button><button type="button">1453</button></div><a class="nx" href="../">Deney 01: 6174</a></form>
+<div id="res" hidden><canvas id="g" aria-label="Sayının adım adım değişimi"></canvas><div id="end" hidden><div class="s"><div><b>ADIM</b><span id="sa"></span></div><div><b>ZİRVE</b><span id="sz"></span></div></div><p id="pct"></p><div class="row"><button class="b" id="again">Yeni sayı</button><button class="b p" id="share">Paylaş</button></div></div></div></section></div>
+<script>
+const $=i=>document.getElementById(i),fm=n=>n.toLocaleString('tr'),N=3200;
+const cz=n=>n%2?3*n+1:n/2,par={1:0},kid={},order=[1],DEP={1:0};
+for(let n=2;n<=N;n++){let x=n;while(!(x in par)){par[x]=cz(x);x=cz(x)}}
+for(const n in par)if(n!=1)(kid[par[n]]??=[]).push(+n);
+// konum kuralı: 1'den yukarı her adımda çift dal bir yana, tek dal öbür yana kıvrılır. Her sayı için aynı kural.
+const mix=(a,b,p,q)=>a.map((v,i)=>v*p+b[i]*q),rt=(F,ev)=>{let[f,u,r]=F,a=ev?-.135:.30,c=Math.cos(a),s=Math.sin(a);[f,r]=[mix(f,r,c,s),mix(r,f,c,-s)];a=ev?.05:-.42;c=Math.cos(a);s=Math.sin(a);[u,r]=[mix(u,r,c,s),mix(r,u,c,-s)];return[f,u,r]};
+const F0=[[0,1,0],[0,0,1],[1,0,0]],step=(P,F,d)=>P.map((v,i)=>v+F[0][i]*.075*.9905**d);
+const PO={1:[0,0,0]},FR={1:F0},WL={};for(const m of order)for(const n of(kid[m]||[]).sort((a,b)=>a-b)){DEP[n]=DEP[m]+1;FR[n]=rt(FR[m],n==2*m);PO[n]=step(PO[m],FR[n],DEP[n]);order.push(n)}
+for(let i=order.length;i-->1;){const n=order[i];WL[n]=(WL[n]||0)+1;WL[par[n]]=(WL[par[n]]||0)+WL[n]}
+const ys=order.map(n=>PO[n][1]).sort((a,b)=>a-b),SC=3.3/ys[Math.floor(ys.length*.995)],X3=p=>[p[0]*SC,p[1]*SC-1.75,p[2]*SC];
+// 1..10.000 karşılaştırma
+const ST=new Uint16Array(10001);for(let n=2;n<=1e4;n++){let x=n,c=0;while(x!=1){x=x%2?3*x+1:x/2;c++}ST[n]=c}
+const cv=$('c'),gl=cv.getContext('webgl',{antialias:true,alpha:false});let W,H,D,wide,U={},A,S,bufs={};
+const VS=`attribute vec3 p;attribute vec2 s;uniform float sp,sz,dp,t;uniform vec3 e,X,Y,Z;uniform vec4 pr;varying float vd,vw;void main(){float c=cos(sp),k=sin(sp);vec3 q=vec3(p.x*c+p.z*k,p.y,p.z*c-p.x*k)-e;float z=dot(q,Z);gl_Position=vec4(dot(q,X)*pr.x+pr.z*z,dot(q,Y)*pr.y+pr.w*z,z*.9-.1,z);float w=(mod(s.x+t*26.,34.)-17.)/2.6;vw=exp(-w*w)*step(0.,t)+s.y*.05;gl_PointSize=clamp(sz*dp/max(z,.2),1.,240.);vd=min(1.,s.x/110.);}`;
+const FS=`precision mediump float;uniform float al,pt,hot;varying float vd,vw;void main(){float k=1.;if(pt>0.){vec2 g=gl_PointCoord*2.-1.;float d=1.-dot(g,g);if(d<0.)discard;k=pt>1.?d*d*d:d;}vec3 G=vec3(1.,.72,.29);float m=pow(1.-vd,4.);vec3 c=mix(mix(vec3(.62,.86,1.),vec3(.24,.55,1.),vd),G,m);float a=.22+vw;if(hot>0.){c=mix(G,vec3(1.),hot-1.);a=1.;}gl_FragColor=vec4(c*al*k*a,1.);}`;
+function set(k,a){const b=bufs[k]??={b:gl.createBuffer()};b.n=a.length/5;gl.bindBuffer(34962,b.b);gl.bufferData(34962,new Float32Array(a),35044)}
+function draw(k,m,al,sz=0,pt=0,hot=0){const b=bufs[k];if(!b||!b.n)return;gl.bindBuffer(34962,b.b);gl.vertexAttribPointer(A,3,5126,false,20,0);gl.vertexAttribPointer(S,2,5126,false,20,12);gl.uniform1f(U.al,al);gl.uniform1f(U.sz,sz);gl.uniform1f(U.pt,pt);gl.uniform1f(U.hot,hot);gl.drawArrays(m,0,b.n)}
+if(gl){const pg=gl.createProgram();[[35633,VS],[35632,FS]].forEach(([t,s])=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,35713))console.error(gl.getShaderInfoLog(o));gl.attachShader(pg,o)});gl.linkProgram(pg);gl.useProgram(pg);['sp','sz','dp','t','e','X','Y','Z','pr','al','pt','hot'].forEach(u=>U[u]=gl.getUniformLocation(pg,u));A=gl.getAttribLocation(pg,'p');S=gl.getAttribLocation(pg,'s');gl.enableVertexAttribArray(A);gl.enableVertexAttribArray(S);gl.enable(3042);gl.blendFunc(1,1);gl.clearColor(.027,.039,.059,1);
+const e=[],p=[];for(const n of order){const w=Math.log2(1+(WL[n]||1));p.push(...X3(PO[n]),DEP[n],w);if(n!=1)e.push(...X3(PO[n]),DEP[n],w,...X3(PO[par[n]]),DEP[n]-1,w)}set('e',e);set('p',p);set('o',[0,-1.75,0,0,0])}
+let az=.5,el=.12,sp=0,tz=1,zoom=1,tt=0,run=null,on=0,flash=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;wide=W>=900}addEventListener('resize',size);size();let last=0;
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm){sp+=dt*.12;tt+=dt}zoom+=(tz-zoom)*Math.min(1,dt*2.5);flash*=Math.exp(-dt*2.6);run&&run(dt);
+if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clear(16384);const d=(wide?5.4:6.9)*zoom,c=Math.cos,s=Math.sin,at=[0,-.05,0],Z=[-c(el)*s(az),-s(el),-c(el)*c(az)],e=at.map((v,i)=>v-Z[i]*d);gl.uniform3fv(U.e,e);gl.uniform3fv(U.X,[c(az),0,-s(az)]);gl.uniform3fv(U.Y,[-s(el)*s(az),c(el),-s(el)*c(az)]);gl.uniform3fv(U.Z,Z);const F=2.2,as=W/H;gl.uniform4f(U.pr,F/as,F,wide?.34:0,wide?0:.20);gl.uniform1f(U.sp,sp);gl.uniform1f(U.t,tt);gl.uniform1f(U.dp,D*H/900);
+const m=on?.42:1;draw('e',1,(wide?.75:1)*m);draw('p',0,.9*m,13,1);draw('o',0,.6+flash*.5,560+500*flash,2,1);draw('o',0,1,130,2,1.7);if(on){draw('path',0,.9,30,2,1.15);draw('mk',0,.85,420,2,1);draw('mk',0,1,110,2,1.9)}}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+let g=null;cv.onpointerdown=e=>{g=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!g)return;az-=(e.clientX-g[0])*.007;el=Math.max(-.3,Math.min(1.4,el+(e.clientY-g[1])*.005));g=[e.clientX,e.clientY]};cv.onpointerup=cv.onpointercancel=()=>g=null;cv.onwheel=e=>{tz=Math.max(.45,Math.min(1.5,tz*(1+e.deltaY*.0008)))};
+let ac,snd=true;function hit(f,v=.2,d=.4){if(!snd)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),q=ac.createGain();o.frequency.setValueAtTime(f*1.8,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(v,t+.008);q.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+d)}catch{}}
+$('snd').onclick=e=>{snd=!snd;e.target.textContent=snd?'SES AÇIK':'SES KAPALI';e.target.setAttribute('aria-pressed',snd);if(snd)hit(110)};
+const inp=$('n'),say=(t,e)=>{$('msg').textContent=t;$('msg').className=e?'err':''},title=(t,c,k)=>{$('t').textContent=t;$('t').className=c?'gold':'';if(k)$('k').textContent=k},HINT='Çiftse 2’ye böl. Tekse 3’le çarp, 1 ekle. Tekrarla.';
+inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,15);say(HINT)};document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{inp.value=b.textContent;go(b.textContent)});
+// ---- grafik: gerçek değerler, videodaki gibi
+const gc=$('g'),x2=gc.getContext('2d');function chart(v,pos,top){const w=gc.clientWidth,h=gc.clientHeight,q=D;if(gc.width!=w*q){gc.width=w*q;gc.height=h*q}x2.setTransform(q,0,0,q,0,0);x2.clearRect(0,0,w,h);const L=v.length-1,X=i=>6+i/Math.max(1,L)*(w-12),Y=y=>h-8-y/top*(h-22),i=Math.floor(pos),f=pos-i,cy=v[i]+((v[i+1]??v[i])-v[i])*f;
+x2.strokeStyle='rgba(169,183,198,.4)';x2.lineWidth=1;x2.beginPath();x2.moveTo(6,h-7.5);x2.lineTo(w-6,h-7.5);x2.stroke();x2.beginPath();x2.moveTo(X(0),Y(v[0]));for(let j=1;j<=i;j++)x2.lineTo(X(j),Y(v[j]));x2.lineTo(X(pos),Y(cy));x2.strokeStyle='#9FDCFF';x2.lineWidth=2;x2.lineJoin='round';x2.stroke();x2.lineTo(X(pos),h-8);x2.lineTo(X(0),h-8);const G=x2.createLinearGradient(0,0,0,h);G.addColorStop(0,'rgba(60,140,255,.45)');G.addColorStop(1,'rgba(60,140,255,.04)');x2.fillStyle=G;x2.fill();x2.beginPath();x2.arc(X(pos),Y(cy),4.5,0,7);x2.fillStyle='#FFB84A';x2.shadowColor='#FFB84A';x2.shadowBlur=14;x2.fill();x2.shadowBlur=0}
+let cur='',cs=0,job=0,fin=null;
+function go(n){const j=++job;cur=String(BigInt(n));inp.blur();const big=[BigInt(n)];while(big.at(-1)!=1n){const x=big.at(-1);big.push(x%2n?3n*x+1n:x/2n)}const v=big.map(Number),L=big.length-1;cs=L;let pk=0;v.forEach((y,i)=>{if(y>v[pk])pk=i});
+const P=[[0,0,0]];let F=F0;for(let i=L-1;i>=0;i--){F=rt(F,big[i]==2n*big[i+1]);P.push(step(P.at(-1),F,P.length))}P.reverse();const Q=P.map(X3);
+$('f').hidden=true;$('res').hidden=false;$('end').hidden=true;title(fm(big[0]),0,'BAŞLANGIÇ');on=1;tz=.88;hit(82);fin=null;
+const at=s=>{const i=Math.min(L,Math.floor(s)),f=s-i,a=Q[i],b=Q[Math.min(L,i+1)];return a.map((y,k)=>y+(b[k]-y)*f)};let u=-.5,T=Math.max(1.6,Math.min(9,L*.45,2.6+L*.055)),pi=-1,lh=0;
+const show=s=>{if(gl){const a=[];for(let q=0;q<=s;q+=.34)a.push(...at(q),0,0);set('path',a);set('mk',[...at(s),0,0])}};show(0);chart(v,0,v[pk]);
+run=dt=>{if(j!=job)return;u+=dt;const s=Math.max(0,Math.min(L,u/T*L)),i=Math.floor(s);show(s);let m=v[0];for(let q=0;q<=Math.min(L,i+1);q++)m=Math.max(m,v[q]);top_=top_?Math.max(m,top_+(m-top_)*.2):m;chart(v,s,top_);if(i!=pi&&u>0){pi=i;title(fm(big[i]),i==pk,'ADIM '+i);if(u-lh>.09||i==pk){lh=u;hit(i==pk?55:90+Math.min(260,Math.log2(v[i]+1)*14),i==pk?.34:.10,i==pk?1:.16)}}
+if(s>=L&&u>0){run=null;done(big[pk],L,pk)}};let top_=0;if(!L)done(1n,0,0)}
+function done(p,L){flash=1.6;tz=1;hit(55,.4,1.4);if(navigator.vibrate)navigator.vibrate(40);title(L?L+' adımda düştün':'Zaten 1’desin',1,fm(BigInt(cur))+' → 1');$('sa').textContent=fm(L);$('sz').textContent=fm(p);$('sz').style.fontSize=fm(p).length>15?'17px':'';let k=0;for(let n=1;n<=1e4;n++)if(ST[n]<L)k++;$('pct').textContent=L?`1 ile 10.000 arasındaki ${k>=1e4?'bütün sayılardan':`sayıların %${Math.floor(k/100)} kadarından`} daha uzun sürdü. Her sayının 1’e düşeceğini ise henüz kimse ispatlayamadı.`:'1 → 4 → 2 → 1. Döngü burada kapanıyor.';$('end').hidden=false}
+$('again').onclick=()=>{job++;run=null;on=0;tz=1;$('res').hidden=true;$('f').hidden=false;inp.value='';say(HINT);title('Herkes anlıyor, çözen yok',0,'DENEY 02 · 3N + 1');$('share').textContent='Paylaş'};
+$('f').onsubmit=e=>{e.preventDefault();if(!inp.value)return say('Önce bir sayı yaz.',1),inp.focus();if(/^0+$/.test(inp.value))return say('0 olmaz: 0 ÷ 2 = 0, hiç ilerlemez. 1 veya daha büyük bir sayı yaz.',1);go(inp.value)};
+$('share').onclick=async()=>{const u=location.origin+location.pathname+'?sayi='+cur,t=`${fm(BigInt(cur))} sayısı ${cs} adımda 1'e düştü. Seninki kaç adım sürecek?`;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('share').textContent='Kopyalandı'}}catch{}};
+const q0=new URLSearchParams(location.search).get('sayi');if(/^\d{1,15}$/.test(q0||'')&&+q0>0)inp.value=q0;
+</script></body></html>

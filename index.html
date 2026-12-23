@@ -40,13 +40,14 @@ li i{font-style:normal;color:var(--dim)}li b{font-weight:500;color:var(--w)}li.f
 @media(min-width:900px){#ui{padding:26px 40px}#top{text-align:left;margin-top:5vh;max-width:480px}#panel{margin:26px 0 0}}
 @media(max-height:640px) and (max-width:899px){h1{font-size:28px}.box span{height:54px;font-size:32px}}
 @media(prefers-reduced-motion:reduce){li{animation:none}}
+.nx{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:var(--ice);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(159,220,255,.35)}
 </style></head><body>
 <canvas id="c" aria-label="6174 etrafında dönen 9.990 sayının 3B haritası"></canvas>
 <div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50C18 40 20 24 21 13C24 26 28 35 32 35S40 26 43 13C44 24 46 40 51 50" fill="none" stroke="#9FDCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="13" r="4.5" fill="#FFB84A"/><circle cx="43" cy="13" r="4.5" fill="#FFB84A"/></svg><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
 <div id="top"><div class="m" id="k">DENEY 01 · KAPREKAR SABİTİ</div><h1 id="t" aria-live="polite">Nereye gideceğini biliyorum</h1></div><div id="sp"></div>
 <section id="panel"><form id="f"><label class="m" for="n">DÖRT BASAMAKLI BİR SAYI YAZ</label>
 <div class="box"><span></span><span></span><span></span><span></span><input id="n" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
-<p id="msg">Rakamların hepsi aynı olmasın.</p><div class="row"><button class="b" type="button" id="rnd">Rastgele</button><button class="b p">Bırak</button></div><button type="button" id="all">9.990 sayının hepsini birden bırak</button></form>
+<p id="msg">Rakamların hepsi aynı olmasın.</p><div class="row"><button class="b" type="button" id="rnd">Rastgele</button><button class="b p">Bırak</button></div><button type="button" id="all">9.990 sayının hepsini birden bırak</button><a class="nx" href="3n1/">Deney 02: 3n + 1</a></form>
 <div id="res" hidden><ol id="ol"></ol><div id="end" hidden><div class="h" id="h"></div><p id="pct"></p><div class="row"><button class="b" id="again">Yeni sayı</button><button class="b p" id="share">Paylaş</button></div></div></div></section></div>
 <script>
 const $=i=>document.getElementById(i),P=n=>String(n).padStart(4,'0'),up=n=>[...P(n)].sort().join(''),dn=n=>[...up(n)].reverse().join(''),K=n=>dn(n)-up(n),TAU=Math.PI*2;
