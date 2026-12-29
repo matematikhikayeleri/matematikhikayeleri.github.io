@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>6174: Kaçamadığın Sayı | Matematik Hikayeleri</title>
+<title>6174: Kaçamadığın Sayı | Sonsuz Protokol</title>
 <meta name="description" content="Dört basamaklı bir sayı seç, 6174'e düşüşünü canlı izle.">
 <meta name="theme-color" content="#070A0F"><meta property="og:title" content="Hangi sayıyı seçersen seç, buraya düşüyorsun: 6174"><meta property="og:description" content="Sayını yaz, kara deliğe düşüşünü canlı izle.">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://matematikhikayeleri.github.io/icon-512.png">
@@ -43,11 +43,11 @@ li i{font-style:normal;color:var(--dim)}li b{font-weight:500;color:var(--w)}li.f
 .nx{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:var(--ice);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(159,220,255,.35)}
 </style></head><body>
 <canvas id="c" aria-label="6174 etrafında dönen 9.990 sayının 3B haritası"></canvas>
-<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
-<div id="top"><div class="m" id="k">DENEY 01 · KAPREKAR SABİTİ</div><h1 id="t" aria-live="polite">Nereye gideceğini biliyorum</h1></div><div id="sp"></div>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">SONSUZ PROTOKOL</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="top"><div class="m" id="k">KAPREKAR SABİTİ</div><h1 id="t" aria-live="polite">Nereye gideceğini biliyorum</h1></div><div id="sp"></div>
 <section id="panel"><form id="f"><label class="m" for="n">DÖRT BASAMAKLI BİR SAYI YAZ</label>
 <div class="box"><span></span><span></span><span></span><span></span><input id="n" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
-<p id="msg">Rakamların hepsi aynı olmasın.</p><div class="row"><button class="b" type="button" id="rnd">Rastgele</button><button class="b p">Bırak</button></div><button type="button" id="all">9.990 sayının hepsini birden bırak</button><a class="nx" href="3n1/">Deney 02: 3n + 1</a></form>
+<p id="msg">Rakamların hepsi aynı olmasın.</p><div class="row"><button class="b" type="button" id="rnd">Rastgele</button><button class="b p">Bırak</button></div><button type="button" id="all">9.990 sayının hepsini birden bırak</button><a class="nx" href="https://www.youtube.com/shorts/eeenUNSAUU4">Videosunu izle</a></form>
 <div id="res" hidden><ol id="ol"></ol><div id="end" hidden><div class="h" id="h"></div><p id="pct"></p><div class="row"><button class="b" id="again">Yeni sayı</button><button class="b p" id="share">Paylaş</button></div></div></div></section></div>
 <script>
 const $=i=>document.getElementById(i),P=n=>String(n).padStart(4,'0'),up=n=>[...P(n)].sort().join(''),dn=n=>[...up(n)].reverse().join(''),K=n=>dn(n)-up(n),TAU=Math.PI*2;
@@ -102,9 +102,9 @@ await wait({t:.95,f:u=>{const v=ez(u),r=a[0]+(b[0]-a[0])*v,t=a[1]+(b[1]-a[1])*v;
 flash=1.6;tz=1;done(+n,s)}
 function done(n,s){title(s?s+' adımda düştün':'Zaten merkezdesin',1,'6174 · KAPREKAR SABİTİ');const mx=Math.max(...cnt);$('h').innerHTML=cnt.map((c,i)=>`<div class="${i==s?'me':''}"><u style="height:${c/mx*46}px"></u>${i}</div>`).join('');
 $('pct').textContent=s?`9.990 sayının ${cnt[s].toLocaleString('tr')} tanesi ${s} adımda düşüyor. `+(s==7?'En uzun yol bu, 8 adım süren sayı yok.':`Senden uzun süren ${cnt.slice(s+1).reduce((a,b)=>a+b,0).toLocaleString('tr')} sayı var.`):'7641 − 1467 = 6174. Bu sayıdan çıkış yok.';$('end').hidden=false}
-function reset(){job++;run=null;mk=null;flow=0;cloud(0);tz=1;$('panel').hidden=$('res').hidden=true;$('panel').hidden=$('f').hidden=false;inp.value='';paint();say('Rakamların hepsi aynı olmasın.');title('Nereye gideceğini biliyorum',0,'DENEY 01 · KAPREKAR SABİTİ')}
+function reset(){job++;run=null;mk=null;flow=0;cloud(0);tz=1;$('panel').hidden=$('res').hidden=true;$('panel').hidden=$('f').hidden=false;inp.value='';paint();say('Rakamların hepsi aynı olmasın.');title('Nereye gideceğini biliyorum',0,'KAPREKAR SABİTİ')}
 $('again').onclick=reset;$('f').onsubmit=e=>{e.preventDefault();const v=inp.value;if(v.length<4)return say('Dört basamağı da doldur. Başa 0 koyabilirsin.',1),inp.focus();if(new Set(v).size<2)return say(`${v} olmaz: ${v} − ${v} = 0 çıkar. En az bir rakamı değiştir.`,1);go(v)};
 $('all').onclick=async()=>{const j=++job;$('panel').hidden=true;mk=null;hit(82);tz=.9;for(let i=0;i<7;i++){cloud(i);flow=0;const l=order.filter(n=>ST[n]>i).length;title(l.toLocaleString('tr')+' sayı yolda',0,i+1+'. ADIM');await wait({t:1.05,f:u=>flow=u},j);hit(98+i*9)}flow=1;flash=2;hit(55,.4,1.4);title('Hepsi 6174',1,'9.990 SAYI · EN FAZLA 7 ADIM');await wait({t:3.2},j);reset()};
 $('share').onclick=async()=>{const u=location.origin+'/?sayi='+P(cur),t=`${P(cur)} sayısı ${ST[cur]} adımda 6174'e düştü. Seninki kaç adım sürecek?`;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('share').textContent='Kopyalandı'}}catch{}};
 const q=new URLSearchParams(location.search).get('sayi');if(/^\d{4}$/.test(q||'')){inp.value=q;paint();say('Hazır. Bırak ve izle.')}
-</script></body></html>
+</script><script src="/menu.js?v=3"></script></body></html>

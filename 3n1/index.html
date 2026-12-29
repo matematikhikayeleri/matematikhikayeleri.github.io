@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>3n + 1: Herkes Anlıyor, Çözen Yok | Matematik Hikayeleri</title>
+<title>3n + 1: Herkes Anlıyor, Çözen Yok | Sonsuz Protokol</title>
 <meta name="description" content="Bir sayı yaz, 1'e düşüşünü canlı izle. Kimse her sayının düşeceğini ispatlayamadı.">
 <meta name="theme-color" content="#070A0F"><meta property="og:title" content="3n + 1: Herkes anlıyor, çözen yok"><meta property="og:description" content="Sayını yaz, 1'e düşüşünü canlı izle.">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://matematikhikayeleri.github.io/icon-512.png">
@@ -48,11 +48,11 @@ li i{font-style:normal;color:var(--dim)}li b{font-weight:500;color:var(--w)}li.f
 .nx{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:var(--ice);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(159,220,255,.35)}
 </style></head><body>
 <canvas id="c" aria-label="Sayıların 1'e giden yollarından oluşan 3B ağaç"></canvas>
-<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
-<div id="top"><div class="m" id="k">DENEY 02 · 3N + 1</div><h1 id="t">Herkes anlıyor, çözen yok</h1></div><div id="sp"></div>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">SONSUZ PROTOKOL</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="top"><div class="m" id="k">3N + 1</div><h1 id="t">Herkes anlıyor, çözen yok</h1></div><div id="sp"></div>
 <section id="panel"><form id="f"><label class="m" for="n">BİR SAYI YAZ</label><div class="big"><input id="n" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="?"></div>
 <p id="msg">Çiftse 2’ye böl. Tekse 3’le çarp, 1 ekle. Tekrarla.</p><div class="row"><button class="b p">Bırak</button></div>
-<div class="chips"><button type="button">27</button><button type="button">97</button><button type="button">871</button><button type="button">1453</button></div><a class="nx" href="../">Deney 01: 6174</a></form>
+<div class="chips"><button type="button">27</button><button type="button">97</button><button type="button">871</button><button type="button">1453</button></div><a class="nx" href="https://www.youtube.com/shorts/qTOV41eaK2I">Videosunu izle</a></form>
 <div id="res" hidden><canvas id="g" aria-label="Sayının adım adım değişimi"></canvas><div id="end" hidden><div class="s"><div><b>ADIM</b><span id="sa"></span></div><div><b>ZİRVE</b><span id="sz"></span></div></div><p id="pct"></p><div class="row"><button class="b" id="again">Yeni sayı</button><button class="b p" id="share">Paylaş</button></div></div></div></section></div>
 <script>
 const $=i=>document.getElementById(i),fm=n=>n.toLocaleString('tr'),N=3200;
@@ -96,8 +96,8 @@ const show=s=>{if(gl){const a=[];for(let q=0;q<=s;q+=.34)a.push(...at(q),0,0);se
 run=dt=>{if(j!=job)return;u+=dt;const s=Math.max(0,Math.min(L,u/T*L)),i=Math.floor(s);show(s);let m=v[0];for(let q=0;q<=Math.min(L,i+1);q++)m=Math.max(m,v[q]);top_=top_?Math.max(m,top_+(m-top_)*.2):m;chart(v,s,top_);if(i!=pi&&u>0){pi=i;title(fm(big[i]),i==pk,'ADIM '+i);if(u-lh>.09||i==pk){lh=u;hit(i==pk?55:90+Math.min(260,Math.log2(v[i]+1)*14),i==pk?.34:.10,i==pk?1:.16)}}
 if(s>=L&&u>0){run=null;done(big[pk],L,pk)}};let top_=0;if(!L)done(1n,0,0)}
 function done(p,L){flash=1.6;tz=1;hit(55,.4,1.4);if(navigator.vibrate)navigator.vibrate(40);title(L?L+' adımda düştün':'Zaten 1’desin',1,fm(BigInt(cur))+' → 1');$('sa').textContent=fm(L);$('sz').textContent=fm(p);$('sz').style.fontSize=fm(p).length>15?'17px':'';let k=0;for(let n=1;n<=1e4;n++)if(ST[n]<L)k++;$('pct').textContent=L?`1 ile 10.000 arasındaki ${k>=1e4?'bütün sayılardan':`sayıların %${Math.floor(k/100)} kadarından`} daha uzun sürdü. Her sayının 1’e düşeceğini ise henüz kimse ispatlayamadı.`:'1 → 4 → 2 → 1. Döngü burada kapanıyor.';$('end').hidden=false}
-$('again').onclick=()=>{job++;run=null;on=0;tz=1;$('res').hidden=true;$('f').hidden=false;inp.value='';say(HINT);title('Herkes anlıyor, çözen yok',0,'DENEY 02 · 3N + 1');$('share').textContent='Paylaş'};
+$('again').onclick=()=>{job++;run=null;on=0;tz=1;$('res').hidden=true;$('f').hidden=false;inp.value='';say(HINT);title('Herkes anlıyor, çözen yok',0,'3N + 1');$('share').textContent='Paylaş'};
 $('f').onsubmit=e=>{e.preventDefault();if(!inp.value)return say('Önce bir sayı yaz.',1),inp.focus();if(/^0+$/.test(inp.value))return say('0 olmaz: 0 ÷ 2 = 0, hiç ilerlemez. 1 veya daha büyük bir sayı yaz.',1);go(inp.value)};
 $('share').onclick=async()=>{const u=location.origin+location.pathname+'?sayi='+cur,t=`${fm(BigInt(cur))} sayısı ${cs} adımda 1'e düştü. Seninki kaç adım sürecek?`;try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);$('share').textContent='Kopyalandı'}}catch{}};
 const q0=new URLSearchParams(location.search).get('sayi');if(/^\d{1,15}$/.test(q0||'')&&+q0>0)inp.value=q0;
-</script></body></html>
+</script><script src="/menu.js?v=3"></script></body></html>

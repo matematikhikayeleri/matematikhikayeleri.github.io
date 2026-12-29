@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>De Moivre’ın Çanı | Sonsuz Protokol</title><meta name="description" content="Binlerce bilye bırak, çan eğrisi kendiliğinden çıksın."><meta name="theme-color" content="#070A0F"><meta property="og:title" content="De Moivre’ın Çanı"><meta property="og:description" content="Binlerce bilye bırak, çan eğrisi kendiliğinden çıksın."><meta property="og:image" content="https://matematikhikayeleri.github.io/icon-512.png">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/lab.css?v=3">
+</head><body><canvas id="c" aria-label="De Moivre’ın Çanı deneyinin görüntüsü"></canvas>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">SONSUZ PROTOKOL</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="top"><div class="m" id="k">NORMAL DAĞILIM</div><h1 id="t">Bilyeleri bırak</h1></div><div id="sp"></div>
+<section id="panel"><label class="sl"><span class="m">SAĞA GİTME İHTİMALİ</span><output id="po"></output><input type="range" id="p" min="20" max="80" step="1" value="50"></label><div class="st"><div><b>BİLYE</b><span id="n">0</span></div><div><b>EĞRİYE UYUM</b><span id="e">–</span></div></div><p id="msg" aria-live="polite"></p><div class="row"><button type="button" class="b" id="b1">1 bilye</button><button type="button" class="b" id="b2">100</button><button type="button" class="b p" id="b3">2.000 bilye</button></div><a class="vid" href="https://www.youtube.com/shorts/y_1XYMuqs6o">Videosunu izle</a></section></div>
+<script src="/lab.js?v=3"></script><script>
+const N=12;let B=[],bin=Array(N+1).fill(0),tot=0,q=0,p=.5;const bc=k=>{let r=1;for(let i=0;i<k;i++)r=r*(N-i)/(i+1);return r*p**k*(1-p)**(N-k)};
+const rs=()=>{B=[];bin.fill(0);tot=0;q=0;$('n').textContent=0;$('e').textContent='–';title('Bilyeleri bırak')};slide('p',v=>{p=v/100;rs();say(v==50?'Her çivide sağa ya da sola: yazı tura. Tek bilye tahmin edilemez, <b>binlercesi edilir</b>.':'Çivileri eğdin. Tepe kaydı ama <b>çan şekli duruyor</b>.')},v=>'%'+v);
+$('b1').onclick=()=>q+=1;$('b2').onclick=()=>q+=100;$('b3').onclick=()=>q+=2000;let acc=0;
+loop(dt=>{const w=Math.min(A.w,A.h*1.05),sx=w/(N+2),top=A.y+6,ph=A.h*.52,sy=ph/N,by=A.y+A.h-4,bh=A.h*.40,X=(r,c)=>A.cx+(c-r/2)*sx,Y=r=>top+r*sy;x.globalCompositeOperation='lighter';
+acc+=dt*(q>300?700:q>20?90:9);while(q>0&&acc>=1){acc--;q--;B.push({r:0,c:0,t:-Math.random()*.6,d:Math.random()<p?1:0,s:.85+Math.random()*.4})}if(!q)acc=Math.min(acc,1);
+for(let r=0;r<N;r++)for(let c=0;c<=r;c++)dot(X(r,c),Y(r)+sy*.5,2,ICE,0,.7);
+for(const b of B){b.t+=dt*11*b.s;while(b.t>=1&&b.r<N){b.t--;b.c+=b.d;b.r++;b.d=Math.random()<p?1:0;if(B.length<14)hit(260+b.c*18,.03,.07)}if(b.r>=N){bin[b.c]++;tot++;b.x=1;continue}const u=cl(b.t);if(B.length<900||b.s>1.1){const a=X(b.r,b.c),e=X(b.r+1,b.c+b.d);dot(mix(a,e,u),Y(b.r)+sy*(u*u*1.0),B.length>200?1.8:3.6,GOLD,B.length>200?0:4)}}if(B.some(b=>b.x)){B=B.filter(b=>!b.x);$('n').textContent=tr(tot)}
+const mx=Math.max(...[...Array(N+1).keys()].map(bc)),sc=v=>v/mx*bh*.86;for(let k=0;k<=N;k++){const h=tot?Math.min(bh,sc(bin[k]/tot)):0;x.fillStyle=BLUE;x.globalAlpha=.55;x.fillRect(X(N,k)-sx*.42,by-h,sx*.84,h);x.globalAlpha=1}
+const m=N*p,s2=N*p*(1-p);line([...Array(81)].map((_,i)=>{const v=i/80*N;return[X(N,v),by-sc(Math.exp(-((v-m)**2)/2/s2)/Math.sqrt(TAU*s2))]}),GOLD,2.6);
+if(tot>30){let e=0;for(let k=0;k<=N;k++)e+=Math.abs(bin[k]/tot-bc(k));const u=Math.round((1-e/2)*100);$('e').textContent='%'+u;title(u>95?'Çan ortaya çıktı':tot>99?'Şekil beliriyor':'Karışık görünüyor',u>95)}});
+</script><script src="/menu.js?v=3"></script></body></html>

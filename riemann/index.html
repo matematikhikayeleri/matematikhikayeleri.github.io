@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Riemann’ın Sıfırları | Sonsuz Protokol</title><meta name="description" content="Zeta eğrisini gez, sıfırları kendin bul."><meta name="theme-color" content="#070A0F"><meta property="og:title" content="Riemann’ın Sıfırları"><meta property="og:description" content="Zeta eğrisini gez, sıfırları kendin bul."><meta property="og:image" content="https://matematikhikayeleri.github.io/icon-512.png">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/lab.css?v=3">
+</head><body><canvas id="c" aria-label="Riemann’ın Sıfırları deneyinin görüntüsü"></canvas>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">SONSUZ PROTOKOL</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="top"><div class="m" id="k">RİEMANN HİPOTEZİ</div><h1 id="t">Eğriyi merkeze düşür</h1></div><div id="sp"></div>
+<section id="panel"><label class="sl"><span class="m">YÜKSEKLİK</span><output id="tto"></output><input type="range" id="tt" min="10" max="60" step="0.01" value="10"></label><label class="sl"><span class="m">ÇİZGİ (GERÇEK KISIM)</span><output id="aao"></output><input type="range" id="aa" min="0.1" max="0.9" step="0.01" value="0.5"></label><div class="st"><div><b>MERKEZE UZAKLIK</b><span id="m"></span></div><div><b>BULDUĞUN SIFIR</b><span id="n">0 / 13</span></div></div><p id="msg" aria-live="polite"></p><div class="row"><button type="button" class="b p" id="nx">Sonraki sıfıra git</button></div><a class="vid" href="https://www.youtube.com/watch?v=WNX0jkJHbro">Videosunu izle</a></section></div>
+<script src="/lab.js?v=3"></script><script>
+// zeta: Borwein yöntemi
+const N=90,d=[];{let s=0,t=1/N;const f=[];for(let i=0;i<=N;i++){f.push(t);t*=(N+i)*(N-i)*4/((2*i+1)*(2*i+2))}for(const v of f){s+=v;d.push(s*N)}}
+const LG=[...Array(N)].map((_,k)=>Math.log(k+1));
+function zeta(a,t){let R=0,I=0;for(let k=0;k<N;k++){const c=(k%2?-1:1)*(d[k]/d[N]-1)*Math.exp(-a*LG[k]),p=-t*LG[k];R+=c*Math.cos(p);I+=c*Math.sin(p)}const m=Math.exp((1-a)*Math.LN2),p=-t*Math.LN2,u=1-m*Math.cos(p),v=-m*Math.sin(p),q=u*u+v*v;return[-(R*u+I*v)/q,-(I*u-R*v)/q]}
+const Z=[14.134725,21.02204,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832,52.970321,56.446248,59.347044];
+let t=10,a=.5,run=0,tar=0,got=new Set,flash=0;const st=slide('tt',v=>{t=v},v=>'t = '+tr(v,2)),sa=slide('aa',v=>{a=v;if(Math.abs(v-.5)<.004)say('Çizginin üstündesin. Eğri zaman zaman <b>tam merkezden</b> geçiyor.');else say('Çizgiden çıktın. Eğri merkeze yaklaşıyor ama <b>değmiyor</b>.')},v=>tr(v,2));
+['tt'].forEach(i=>$(i).addEventListener('input',()=>run=0));$('nx').onclick=()=>{tar=Z.find(z=>z>t+.02);if(!tar){st(10);tar=Z[0]}sa(.5);run=1};
+loop(dt=>{const pt=t;if(run){const v=Math.min(tar,t+dt*(1.1+Math.max(0,tar-t)*1.2));st(v);t=v;if(v>=tar-1e-6)run=0}
+if(Math.abs(a-.5)<.004)for(const z of Z)if((pt<z&&t>=z-1e-6)||(pt>z&&t<=z)||pt==z&&t!=pt){if(!got.has(z)||run||1){got.add(z);flash=1;hit(80+z*7,.22,1.2)}}flash*=Math.exp(-dt*1.6);
+const s=A.r/3,X=v=>A.cx+(v-.6)*s,Y=v=>A.cy-v*s;x.globalCompositeOperation='lighter';for(let r=1;r<=3;r++){x.globalAlpha=.6;x.strokeStyle=DEEP;x.lineWidth=1;x.beginPath();x.arc(X(0),Y(0),r*s,0,7);x.stroke()}line([[X(-2.4),Y(0)],[X(3.6),Y(0)]],DEEP,1,.8);line([[X(0),Y(-3)],[X(0),Y(3)]],DEEP,1,.8);
+const L=9,n=260;let p=null;for(let i=0;i<=n;i++){const tt=t-L+L*i/n;if(tt<.2)continue;const z=zeta(a,tt),q=[X(z[0]),Y(z[1])];if(p)line([p,q],i>n*.8?ICE:BLUE,1+2.4*i/n,(i/n)**1.6);p=q}
+const z=zeta(a,t),m=Math.hypot(...z);dot(X(0),Y(0),4+7*flash,GOLD,9+16*flash);line([[X(0),Y(0)],[X(z[0]),Y(z[1])]],GOLD,1.2,.5);dot(X(z[0]),Y(z[1]),5,WHITE,7);$('m').textContent=tr(m,3);$('n').textContent=got.size+' / 13';title(m<.004?'Tam sıfır!':m<.25?'Çok yakın':'Eğriyi merkeze düşür',m<.004)});
+</script><script src="/menu.js?v=3"></script></body></html>
