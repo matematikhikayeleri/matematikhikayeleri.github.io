@@ -3,7 +3,7 @@
 <title>3n + 1: Herkes Anlıyor, Çözen Yok | Matematik Hikayeleri</title>
 <meta name="description" content="Bir sayı yaz, 1'e düşüşünü canlı izle. Kimse her sayının düşeceğini ispatlayamadı.">
 <meta name="theme-color" content="#070A0F"><meta property="og:title" content="3n + 1: Herkes anlıyor, çözen yok"><meta property="og:description" content="Sayını yaz, 1'e düşüşünü canlı izle.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23070A0F'/%3E%3Cpath d='M15 47C19 38 20 26 21 17C24 27 28 35 32 35S40 27 43 17C44 26 45 38 49 47' fill='none' stroke='%239FDCFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://matematikhikayeleri.github.io/icon-512.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500&display=swap" rel="stylesheet">
 <style>
 :root{--ice:#9FDCFF;--gold:#FFB84A;--hot:#FF6A4C;--w:#F2F7FC;--st:#A9B7C6;--dim:#7487A0;--mono:"IBM Plex Mono",monospace}
@@ -15,7 +15,7 @@ button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}butt
 #ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:calc(14px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom))}
 #ui>*{pointer-events:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px}header a{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-header svg{width:30px;height:30px}#snd{background:none;border:0;min-height:44px;padding:0 4px}
+header img{width:32px;height:32px;display:block}#snd{background:none;border:0;min-height:44px;padding:0 4px}
 #top{text-align:center;margin-top:1vh;pointer-events:none!important}
 #k{color:var(--gold)}h1{font-weight:300;font-size:clamp(34px,10vw,64px);line-height:1.08;letter-spacing:-.02em;margin-top:8px;text-wrap:balance;text-shadow:0 0 30px #070A0F,0 0 60px #070A0F}
 h1.gold{color:var(--gold)}#sp{flex:1;pointer-events:none!important}
@@ -48,7 +48,7 @@ li i{font-style:normal;color:var(--dim)}li b{font-weight:500;color:var(--w)}li.f
 .nx{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;color:var(--ice);font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(159,220,255,.35)}
 </style></head><body>
 <canvas id="c" aria-label="Sayıların 1'e giden yollarından oluşan 3B ağaç"></canvas>
-<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 50C18 40 20 24 21 13C24 26 28 35 32 35S40 26 43 13C44 24 46 40 51 50" fill="none" stroke="#9FDCFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="13" r="4.5" fill="#FFB84A"/><circle cx="43" cy="13" r="4.5" fill="#FFB84A"/></svg><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
+<div id="ui"><header><a href="https://www.youtube.com/@matematikhikayelerii"><img src="/logo.png" alt="" width="32" height="32"><span class="m">MATEMATİK HİKAYELERİ</span></a><button id="snd" class="m" aria-pressed="true">SES AÇIK</button></header>
 <div id="top"><div class="m" id="k">DENEY 02 · 3N + 1</div><h1 id="t">Herkes anlıyor, çözen yok</h1></div><div id="sp"></div>
 <section id="panel"><form id="f"><label class="m" for="n">BİR SAYI YAZ</label><div class="big"><input id="n" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="?"></div>
 <p id="msg">Çiftse 2’ye böl. Tekse 3’le çarp, 1 ekle. Tekrarla.</p><div class="row"><button class="b p">Bırak</button></div>
